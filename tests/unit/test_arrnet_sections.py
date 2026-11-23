@@ -231,6 +231,8 @@ def test_invisible_marks_and_headings():
     assert S._ws("‭RETAIL‬ ‭SUPPLY‬​") == "RETAIL SUPPLY"
     assert S.SCHEDULE_START.search("APPENDIX A: ABSTRACT OF THE RETAIL SUPPLY TARIFF FOR FY 2099-00")
     assert S.SCHEDULE_START.search("SCHEDULES OF TARIFF")
+    assert S.SCHEDULE_START.search("ANNEXURE: TARIFF SCHEDULE")  # GERC
+    assert S.RATE_CODE.match("15. RATE: HTP-V") and not S.RATE_CODE.match("Rate: as per RGP for the remaining units")
     assert S.SCHEDULE_START.search("SCHEDULE – COMMERCIAL SUPPLY (CS)")
     assert not S.SCHEDULE_START.search("Schedule I of the Act")
     assert S._headline("Schedule of Tariff and Charges")

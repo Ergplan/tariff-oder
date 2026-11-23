@@ -70,7 +70,8 @@ RATE_SCHEDULE = re.compile(
 # SCHEDULE", "Annexure 1: Rate Schedule Effective from 01.04.2026", "Appendix-1 / TARIFF SCHEDULE",
 # "RETAIL SUPPLY TARIFF EFFECTIVE FROM 1st APRIL, 2023", "TARIFF SCHEDULE FOR FY 2025-26")
 SCHEDULE_START = re.compile(
-    r"^\s*(?:(?:chapter|annexure|appendix|schedule)\s*[-–]?\s*(?:[\dIVX]+[A-Z]?|[A-Z])\s*[:.\-–]?\s*|\d+(?:\.\d+)*\.?\s+)*"
+    r"^\s*(?:(?:chapter|annexure|appendix|schedule)\s*[-–]?\s*(?:(?:[\dIVX]+[A-Z]?|[A-Z])\b)?\s*[:.\-–]?\s*"
+    r"|\d+(?:\.\d+)*\.?\s+)*"
     r"(?:(?:TARIFF|RATE)\s+SCHEDULE\b|RETAIL\s+SUPPLY\s+TARIFF\s+(?:EFFECTIVE|FOR|SCHEDULE)"
     r"|SCHEDULES?\s+OF\s+(?:RETAIL\s+)?TARIFF|ABSTRACT\s+OF\s+(?:THE\s+)?RETAIL\s+SUPPLY\s+TARIFF"
     r"|SCHEDULE\s*[-–]\s*[A-Z][A-Z-]+\s+[A-Z])",  # HPERC: "SCHEDULE – COMMERCIAL SUPPLY (CS)", one per category
@@ -631,8 +632,21 @@ def _headline(ln: str) -> bool:
     )
 
 
+RATE_CODE = re.compile(
+    r"^\s*(?:\d+(?:\.\d+)*\.?\s+)?(RATE\s*:\s*[A-Z][A-Z0-9\-–]{1,12}(?:\s*\([A-Z0-9\- ]{1,20}\))?)\s*$"
+)
+
+
 def _category_above(doc: Any, region: tuple[int, int], p: int, y: float) -> str | None:
-    """The nearest category heading printed before (page p, y) inside the schedule region."""
+    """The nearest category heading printed before (page p, y) inside the schedule region.  A
+    schedule that names its categories "RATE: RGP", "RATE: HTP-V" (GERC) is grouped by those."""
+    for q in range(p, region[0] - 1, -1):
+        blocks = [b for b in _blocks(doc, q) if q < p or b[3] <= y + 1]
+        for b in sorted(blocks, key=lambda b: -b[1]):
+            for ln in reversed([_ws(x) for x in str(b[4]).splitlines() if _ws(x)]):
+                m = RATE_CODE.match(ln)
+                if m:
+                    return _ws(m.group(1)).upper()
     for q in range(p, region[0] - 1, -1):
         blocks = [b for b in _blocks(doc, q) if q < p or b[3] <= y + 1]
         for b in sorted(blocks, key=lambda b: -b[1]):

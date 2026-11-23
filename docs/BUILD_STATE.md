@@ -1005,6 +1005,32 @@ open-access view.
   petition, a true-up petition, a licensee, a draft, the readings board and the desk menu.  `next lint` remains broken
   under Next 16 (pre-existing); the web gate is `tsc --noEmit`, clean.
 
+  **Increment 161 (2026-11-23): Gujarat tariff sections; Karnataka still unreachable.**
+  - **Direction (operator):** "add tariff details for Karnataka and Gujarat. How to check the UI".
+  - **Gujarat:** gercin.org still fails TLS verification and GUVNL / UGVCL / DGVCL / PGVCL do not answer, but
+    MGVCL's tariff-petition page (mgvcl.com, intermittent connection resets, retried) publishes the GERC orders:
+    the MGVCL order of 25.03.2026 (Case 2582 of 2025, true-up FY2024-25, revised ARR and tariff FY2026-27, 184
+    pages, sha256 1c4697f8…e1a) and of 31.03.2022 (Case 2030 of 2021, FY2022-23, 274 pages, sha256 b1b99b14…e36).
+    Both have a text layer (no OCR pages).  Gujarat's four state DISCOMs share one retail tariff, so the schedule
+    applies state-wide; listed against MGVCL only, as the order is MGVCL's.  Torrent Power (Ahmedabad / Surat) not
+    covered (its site's WAF returned 403 earlier; not retried, not bypassed).
+  - **Reader:** "ANNEXURE: TARIFF SCHEDULE" (an annexure with no number) opens a schedule; a schedule that names its
+    categories "RATE: RGP", "RATE: HTP-V" is grouped by those codes.  Every other order read again locally: only
+    the Mumbai orders differ from the section-reader-3 baseline, and production already held their fixed reading;
+    MERC re-run in production anyway.  Section reader tests 8 pass.
+  - **Production:** GERC 101 tables (FY2026-27: power purchase 15, renewables 2, tariff schedule 30, wheeling 4;
+    FY2022-23: 50 tables), MERC re-run 1,232 tables; 0 rows failed the page check, 0 rejected.  Live: `/state/GJ` →
+    order 189 sections, 30 tariff tables in 12 categories, no page error, no overflow at 1440 / 390 px.  Known limit:
+    some GERC table titles are the nearest line above the table ("PLUS", the running head).
+  - **Karnataka, not added:** kerc.karnataka.gov.in, kptcl and every ESCOM site (bescom / hescom / mescom / gescom /
+    cescmysore .karnataka.gov.in) do not answer from this environment; bescom.co.in answers but publishes no orders;
+    the KERC Combined Tariff Order of 27.03.2025 is mirrored on data.opencity.in behind a Cloudflare challenge (403,
+    not bypassed); other hits were a table-of-contents extract, a FY2024-25 press note, a student upload — none used.
+    The operator's Google Drive has no KERC file.
+  - **Next smallest task:** the operator downloads the KERC Combined Tariff Order 2025 (kerc.karnataka.gov.in →
+    Tariff Orders, reachable from India) and puts it in Google Drive or shares a folder from the Mac mini; then
+    manifest, courier, sections as for Gujarat.
+
   **Increment 160 (2026-11-13/14): tariff sections for every state whose orders are reachable — 19 states live; Section Reader 3.**
   - **Directions (operator):** "please add tariff details for 8 states", then "add tariff details for remaining states".
   - **States read in the first round (orders already in the manifest):** Madhya Pradesh, Bihar, Jharkhand,
