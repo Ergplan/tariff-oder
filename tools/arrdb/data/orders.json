@@ -3166,5 +3166,26 @@
   "error": null,
   "bytes": 2950300,
   "fetched_on": "2026-11-23"
+ },
+ {
+  "url": "https://www.tnpdcl.org/static/tnpdcl/assets/files/tariff/2026/TO122026.pdf",
+  "commission": "TNERC",
+  "title": "TNPDCL Tariff Order, 2026 - TNERC T.O.No.7 of 2026 dt 07-12-2026, Determination of Tariff for Distribution for FY 2026-27 (suo-motu, effective 01-07-2026)",
+  "sha256": "5de64a89e1cc58dc9b986361daa55ae02a70b68c20f6d6214346ef5be7c5168d",
+  "licensees": [
+   "TNPDCL"
+  ],
+  "arr_year": "FY2026-27",
+  "kind": "tariff_order",
+  "years": [
+   "FY2026-27"
+  ],
+  "decides": [],
+  "listing": "https://www.tnpdcl.org/en/tnpdcl/billing-services/schedules-tariff/",
+  "found_by": "session scan 2026-12-25: fetched from the licensee's own site (https://www.tnpdcl.org/en/tnpdcl/billing-services/schedules-tariff/); %PDF and SHA-256 checked, text layer checked (66 pages, 4 without text: blank)",
+  "http": 200,
+  "error": null,
+  "bytes": 1235793,
+  "fetched_on": "2026-12-25"
  }
 ]

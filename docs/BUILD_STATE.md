@@ -1005,6 +1005,39 @@ open-access view.
   petition, a true-up petition, a licensee, a draft, the readings board and the desk menu.  `next lint` remains broken
   under Next 16 (pre-existing); the web gate is `tsc --noEmit`, clean.
 
+  **Increment 162 (2026-12-25): scan for new orders; Tamil Nadu FY2026-27 added to the manifest; section reader 4.
+  Not yet in production (ingest token not available in this container).**
+  - **Direction (operator):** "can you run a scan whether new tariff orders have been published", then "Tamil Nadu's
+    FY2026-27 order, please make summary here in pdf", then "Load Tamil Nadu order".
+  - **Scan (read-only):** `tariff-api library-discover --registry` for the eight profiled commissions (UPERC, BERC,
+    HPERC, JERC-GOA-UT, JSERC, MPERC, OERC, UERC; FY2025-26 to FY2027-28), plus the listing pages of the other
+    commissions and DISCOMs; every new PDF downloaded, %PDF and SHA-256 checked against the manifests.  New DISCOM tariff
+    order: **TNERC T.O. No. 7 of 2026, 07-12-2026, TNPDCL FY2026-27** (tnpdcl.org).  Also new, not loaded: BERC FY2027-28
+    ARR petitions (NBPDCL, SBPDCL), APSPDCL FY2027-28 ARR and tariff proposals, a scanned WBSEDCL gist of a WBERC order of
+    24.07.2026 (state subsidy pass-through), a scanned APSPDCL FY2026-27 tariff-schedule extract, FY2026-27 orders of
+    licensees not in the registry (JSERC: DVC, TSUISL, SAIL Bokaro, Tata Power Jamshedpur; UPERC: NIDP; UERC: Gama
+    Infraprop, Greenko Budhil).  The "new" UPERC DISCOM / NPCL files are scanned copies of orders already held; the
+    UPPTCL, PTCUL and JUSNL orders are in `orders-transco.json`.  Not reachable from this environment (connection reset,
+    502 or TLS failure, none bypassed): KERC, RERC, GERC (gercin.org, and mgvcl.com on this day), TGERC / tgnpdcl, PSERC,
+    HERC, WBERC, AERC, APERC, TNERC's own site, JKERC, JERC-MM, TERC, MSERC, SSERC, NERC, APSERC.  KSERC not scanned.
+  - **The TNPDCL order:** suo-motu, effective 01-07-2026; CPI escalation 3.48% (101.58 -> 105.12, p. 14) applied, but the
+    tariff payable is unchanged in every category: GoTN pays the rise for five categories (additional subsidy Rs. 1,054
+    crore, pp. 13-14) and defers it for the rest; other charges unchanged (p. 20).  No ARR, true-up or power purchase in
+    it.  A three-page summary PDF was given to the operator (scratchpad, not in the repository; not reviewed by a person).
+  - **Manifest:** the order added to `tools/arrdb/data/orders.json` (sha256 5de64a89...168d, 66 pages, 2 without text).
+  - **Reader (section-reader 4):** a numbered heading naming a tension class ("3.1.2 High Tension Tariff I: (...)",
+    "3.2 TARIFF FOR LOW TENSION SUPPLY CONSUMERS"), justified one word to a line by TNERC, now labels the tables under
+    it.  Before: the FY2026-27 tables were labelled "CONSUMERS" or by a stray sentence, and the FY2025-26 order only
+    "Tariff for Low / High Tension Supply".  Dry run, both TNPDCL orders: FY2026-27 29 tables, 132 rows; FY2025-26 24
+    tables, 59 rows; 0 rows failed the page check; spot-checked against the page images (pp. 16-19, 26, 38, 55, 61).
+    Section reader tests 9 pass, ruff clean.  **Not re-run over the other states' orders** (their PDFs are not in this
+    container): production keeps their section-reader-3 readings until they are re-read.
+  - **Production: not done.** The project was paused (DEPLOYMENT_PAUSED) and was unpaused with the operator's go-ahead.
+    The ingest token is a sensitive Vercel variable (not readable) and its copy was lost with the container; rotating
+    it was not done in this session.  Nothing was posted.
+  - **Next smallest task:** with a working ingest token, `run.py courier --only TNERC` then `run.py sections --only
+    TNERC` (both TNPDCL orders, reader 4), check `/state/TN` at 1440 / 390 px.
+
   **Increment 161 (2026-11-23): Gujarat tariff sections; Karnataka still unreachable.**
   - **Direction (operator):** "add tariff details for Karnataka and Gujarat. How to check the UI".
   - **Gujarat:** gercin.org still fails TLS verification and GUVNL / UGVCL / DGVCL / PGVCL do not answer, but

@@ -255,3 +255,27 @@ def test_an_ocr_layer_over_scans_is_not_read(tmp_path):
     pages = [{"page": i + 1, "text": pg.get_text(), "has_text_layer": True} for i, pg in enumerate(doc)]
     tables, notes = S.read(path, pages)
     assert tables == [] and "OCR" in notes[0]
+
+
+def test_tension_tariff_headings_justified_one_word_to_a_line():
+    # TNERC justifies its numbered category headings, so the block arrives one word per line
+    assert (
+        S._tension_head(
+            "3.1.2 \nHigh \nTension \nTariff \nI: \n(Industries, \nFactories, \nInformation Technology Services)"
+        )
+        == "High Tension Tariff I (Industries, Factories, Information Technology Services)"
+    )
+    assert (
+        S._tension_head("3.2.2 Low Tension Tariff I-A : (Domestic, Multi-tenements, \nOld age homes, Handlooms)")
+        == "Low Tension Tariff I-A (Domestic, Multi-tenements, Old age homes, Handlooms)"
+    )
+    assert (
+        S._tension_head("3.1.4 High Tension Tariff II (B): (Private Educational")
+        == "High Tension Tariff II (B) (Private Educational"
+    )
+    assert (
+        S._tension_head("3.2 \nTARIFF FOR LOW TENSION \nSUPPLY CONSUMERS") == "Tariff For Low Tension Supply Consumers"
+    )
+    # a sentence that mentions a tariff is not a heading
+    assert S._tension_head("3.1.1.9 All HT consumers except HT-IIA shall be billed at 25% extra") is None
+    assert S._tension_head("High Tension Tariff I: (Industries)") is None  # not numbered

@@ -24,7 +24,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-VERSION = "section-reader 3"
+VERSION = "section-reader 4"
 SECTIONS = ("power_purchase", "re_portfolio", "tariff_schedule", "wheeling", "tod")
 
 # the order of the tests matters: "APPC OF RENEWABLE SOURCES" is renewable, not power purchase
@@ -637,12 +637,37 @@ RATE_CODE = re.compile(
 )
 
 
+# a numbered heading that names a tension class, often justified one word to a line (TNERC):
+# "3.1.2 High Tension Tariff I: (Industries, Factories, ...)", "3.2 TARIFF FOR LOW TENSION SUPPLY"
+TENSION_HEAD = re.compile(
+    r"^\s*\d+(?:\.\d+)+\.?\s+(?:"
+    r"((?:High|Low)\s+Tension\s+Tariff\s+[A-Z0-9][A-Za-z0-9()\-– ]{0,12}?)\s*:\s*(\([^)]{1,70}\)?)?"
+    r"|(TARIFF\s+FOR\s+(?:HIGH|LOW)\s+TENSION\s+SUPPLY(?:\s+CONSUMERS)?)\s*$)"
+)
+
+
+def _tension_head(block_text: str) -> str | None:
+    m = TENSION_HEAD.match(_ws(" ".join(str(block_text).split())))
+    if not m:
+        return None
+    if m.group(3):
+        return _ws(m.group(3)).title()
+    cat = _ws(m.group(1))
+    if m.group(2):
+        cat += " " + _ws(m.group(2)).rstrip(",").rstrip()
+    return cat[:80]
+
+
 def _category_above(doc: Any, region: tuple[int, int], p: int, y: float) -> str | None:
     """The nearest category heading printed before (page p, y) inside the schedule region.  A
-    schedule that names its categories "RATE: RGP", "RATE: HTP-V" (GERC) is grouped by those."""
+    schedule that names its categories "RATE: RGP", "RATE: HTP-V" (GERC) is grouped by those, and
+    one that numbers them "3.1.2 High Tension Tariff I: (...)" (TNERC) by those."""
     for q in range(p, region[0] - 1, -1):
         blocks = [b for b in _blocks(doc, q) if q < p or b[3] <= y + 1]
         for b in sorted(blocks, key=lambda b: -b[1]):
+            head = _tension_head(b[4])
+            if head:
+                return head
             for ln in reversed([_ws(x) for x in str(b[4]).splitlines() if _ws(x)]):
                 m = RATE_CODE.match(ln)
                 if m:
