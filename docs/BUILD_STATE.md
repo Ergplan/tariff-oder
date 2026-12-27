@@ -1064,6 +1064,19 @@ open-access view.
     Tariff Orders, reachable from India) and puts it in Google Drive or shares a folder from the Mac mini; then
     manifest, courier, sections as for Gujarat.
 
+  **Increment 161 (2026-12-27): the project packed for a local server; database rebuilt from the order PDFs.**
+  - **Direction (operator):** "we have to move everything to a local server. Can you pack evereyting in a zip file all
+    data and files".
+  - **Production database not exported:** arr-101 answers "database not connected" and no Neon login is held here.  The
+    copy in the package is rebuilt: 161 of 166 missing PDFs downloaded again (SHA-256 equal to the manifest; 5 not
+    obtainable: CESC 1, TGNPDCL 2, MGVCL 2), then seed, courier, text layer, sections, verify, index `--no-embed`.
+  - **Result:** 186 orders (181 with pages), 40,403 pages, 27,319 facts, 6,334 section tables, 458 MB.  Last recorded on
+    production: 183 orders, 41,092 pages, 6,392 section tables.  Not rebuilt: embeddings, Docling readings, audit
+    metrics, the Director's briefs.  Nothing is reviewed.
+  - **Fixed:** `deploy/macmini/setup.sh` ran `npm ci` in a pnpm workspace without an npm lockfile; it now installs with
+    pnpm.  Still not run on a Mac.
+  - **Next smallest task:** if the Neon project still exists, dump it before anything there is deleted.
+
   **Increment 160 (2026-11-13/14): tariff sections for every state whose orders are reachable — 19 states live; Section Reader 3.**
   - **Directions (operator):** "please add tariff details for 8 states", then "add tariff details for remaining states".
   - **States read in the first round (orders already in the manifest):** Madhya Pradesh, Bihar, Jharkhand,
