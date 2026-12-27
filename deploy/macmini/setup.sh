@@ -42,8 +42,10 @@ source "$CONF/env"
 mkdir -p "$ARRNET_STATE" "$ARRNET_PDF_DIR"
 
 # the application, built against the local database (its ingest API is the agents' only door)
+# (a pnpm workspace: the lockfile is the root pnpm-lock.yaml, so npm ci cannot be used)
+cd "$REPO"
+npx -y pnpm@10.20.0 install --frozen-lockfile --filter @tariff/arr-network
 cd "$REPO/apps/arr-network"
-npm ci --no-audit --no-fund
 npm run build
 printf 'DATABASE_URL=%s\nINGEST_TOKEN=%s\n' "$DATABASE_URL" "$INGEST_TOKEN" > .env.local
 chmod 600 .env.local
